@@ -3696,6 +3696,8 @@
     <string name="status_wifi_mac_address">Wi\u2011Fi MAC address</string>
     <!-- About phone, status item title.  The device's MAC address of the Wi-Fi network adapter. [CHAR LIMIT=50] -->
     <string name="status_device_wifi_mac_address">Device Wi\u2011Fi MAC address</string>
+	<!-- ethernet mac -->
+    <string name="status_ethernet_mac_address">Ethernet MAC address</string>
     <!-- About phone, status item title.  The bluetooth adapter's hardware address-->
     <string name="status_bt_address">Bluetooth address</string>
     <!-- About phone, status item title.  The hardware serial number. [CHAR LIMIT=30]-->
@@ -4171,6 +4173,7 @@
     <string name="ethernet_ip_address">IP address</string>
     <!-- Label for ethernet MAC address [CHAR LIMIT=NONE]-->
     <string name="ethernet_mac_address_title">MAC address</string>
+    <string name="ethernet_mac_addr">MAC address</string>
     <!-- Label for ethernet transfer speed [CHAR LIMIT=NONE]-->
     <string name="tx_ethernet_speed">Transit link speed</string>
     <!-- Label for ethernet receive speed [CHAR LIMIT=NONE]-->
@@ -14959,9 +14962,6 @@
     <string name="ethernet_cancel">Cancel</string>
     <string name="ethernet_ip_addr">IP address</string>
     <string name="ethernet_netmask">netmask</string>
-    <string name="ethernet_gateway">gateway</string>
-    <string name="ethernet_dns1">dns1</string>
-    <string name="ethernet_dns2">dns2</string>
     <string name="usedhcp">dhcp</string>
     <string name="usestatic">static</string>
     <string name="ethernet_mode_title">Ethernet Ip mode</string>
