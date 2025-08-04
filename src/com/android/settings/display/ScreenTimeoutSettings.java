@@ -159,13 +159,28 @@ public class ScreenTimeoutSettings extends RadioButtonPickerFragment
 
     @Override
     protected List<? extends CandidateInfo> getCandidates() {
-        mInitialEntries = getResources().getStringArray(R.array.screen_timeout_entries);
-        mInitialValues = getResources().getStringArray(R.array.screen_timeout_values);
+        //----------rk modify start----------
+        CharSequence[] tempEntries = mContext.getResources().getStringArray(R.array.screen_timeout_entries);
+        CharSequence[] tempValues = mContext.getResources().getStringArray(R.array.screen_timeout_values);
+        mInitialEntries = new CharSequence[tempEntries.length + 1];
+        mInitialEntries[0] = mContext.getResources().getString(R.string.dark_ui_auto_mode_never);
+        System.arraycopy(tempEntries, 0, mInitialEntries, 1, tempEntries.length);
+        mInitialValues = new CharSequence[tempValues.length + 1];
+        mInitialValues[0] = String.valueOf(Integer.MAX_VALUE);
+        System.arraycopy(tempValues, 0, mInitialValues, 1, tempValues.length);
+        //----------rk modify end----------
 
         final List<CandidateInfo> candidates = new ArrayList<>();
         final long maxTimeout = getMaxScreenTimeout(getContext());
         if (mInitialValues != null) {
-            for (int i = 0; i < mInitialValues.length; ++i) {
+            //----------rk modify start----------
+            int startPos = 0;
+            if (maxTimeout != Long.MAX_VALUE) {
+                //fix set maximum time to lock test of CtsVerifier
+                startPos = 1;
+            }
+            for (int i = startPos; i < mInitialValues.length; ++i) {
+            //----------rk modify end----------
                 // Truncate mInitialEntries/Values so that they do not exceed maxTimeout
                 if (Long.parseLong(mInitialValues[i].toString()) <= maxTimeout) {
                     candidates.add(
@@ -237,7 +252,10 @@ public class ScreenTimeoutSettings extends RadioButtonPickerFragment
 
         final long selectedTimeout = getTimeoutFromKey(defaultKey);
         final long maxTimeout = getMaxScreenTimeout(getContext());
-        if (!candidateList.isEmpty() && (selectedTimeout > maxTimeout)) {
+        //----------rk modify start----------
+        if ((!candidateList.isEmpty()) && ((selectedTimeout > maxTimeout)
+                || (selectedTimeout == Integer.MAX_VALUE && maxTimeout != Long.MAX_VALUE))) {
+        //----------rk modify end----------
             // The selected time out value is longer than the max timeout allowed by the
             // admin/configuration. The list of candidates is already truncated so that
             // no value exceeds the max timeout value.

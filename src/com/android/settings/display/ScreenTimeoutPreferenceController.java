@@ -48,8 +48,16 @@ public class ScreenTimeoutPreferenceController extends BasePreferenceController 
 
     public ScreenTimeoutPreferenceController(Context context, String key) {
         super(context, key);
-        mTimeoutEntries = context.getResources().getStringArray(R.array.screen_timeout_entries);
-        mTimeoutValues = context.getResources().getStringArray(R.array.screen_timeout_values);
+        //----------rk modify start----------
+        CharSequence[] tempEntries = context.getResources().getStringArray(R.array.screen_timeout_entries);
+        CharSequence[] tempValues = context.getResources().getStringArray(R.array.screen_timeout_values);
+        mTimeoutEntries = new CharSequence[tempEntries.length + 1];
+        mTimeoutEntries[0] = context.getResources().getString(R.string.dark_ui_auto_mode_never);
+        System.arraycopy(tempEntries, 0, mTimeoutEntries, 1, tempEntries.length);
+        mTimeoutValues = new CharSequence[tempValues.length + 1];
+        mTimeoutValues[0] = String.valueOf(Integer.MAX_VALUE);
+        System.arraycopy(tempValues, 0, mTimeoutValues, 1, tempValues.length);
+        //----------rk modify end----------
     }
 
     @Override
@@ -60,7 +68,14 @@ public class ScreenTimeoutPreferenceController extends BasePreferenceController 
     @Override
     public void updateState(Preference preference) {
         final long maxTimeout = getMaxScreenTimeout();
-        final RestrictedLockUtils.EnforcedAdmin admin = getPreferenceDisablingAdmin(maxTimeout);
+        //----------rk modify start----------
+        int startPos = 0;
+        if (maxTimeout != Long.MAX_VALUE) {
+            //fix set maximum time to lock test of CtsVerifier
+            startPos = 1;
+        }
+        final RestrictedLockUtils.EnforcedAdmin admin = getPreferenceDisablingAdmin(maxTimeout, startPos);
+        //----------rk modify end----------
         if (admin != null) {
             preference.setEnabled(false);
             preference.setSummary(mContext.getSystemService(DevicePolicyManager.class)
@@ -79,7 +94,9 @@ public class ScreenTimeoutPreferenceController extends BasePreferenceController 
 
     private CharSequence getTimeoutSummary(long maxTimeout) {
         final long currentTimeout = getCurrentScreenTimeout();
-        final CharSequence description = getTimeoutDescription(currentTimeout, maxTimeout);
+        //----------rk modify start----------
+        final CharSequence description = Integer.MAX_VALUE == currentTimeout? null : getTimeoutDescription(currentTimeout, maxTimeout);
+        //----------rk modify end----------
         return description == null ? mContext.getString(
                 R.string.screen_timeout_summary_not_set) : mContext.getString(
                 R.string.screen_timeout_summary, description);
@@ -101,14 +118,18 @@ public class ScreenTimeoutPreferenceController extends BasePreferenceController 
      * restriction, or an admin that has set a very small MaximumTimeToLock timeout resulting in
      * no possible options for the user.
      */
-    private RestrictedLockUtils.EnforcedAdmin getPreferenceDisablingAdmin(long maxTimeout) {
+    //----------rk modify start----------
+    private RestrictedLockUtils.EnforcedAdmin getPreferenceDisablingAdmin(long maxTimeout, int startPos) {
+    //----------rk modify end----------
         final DevicePolicyManager dpm = mContext.getSystemService(DevicePolicyManager.class);
         RestrictedLockUtils.EnforcedAdmin admin = null;
         if (dpm != null) {
             admin = RestrictedLockUtilsInternal.checkIfRestrictionEnforced(
                     mContext, UserManager.DISALLOW_CONFIG_SCREEN_TIMEOUT,
                     UserHandle.myUserId());
-            if (admin == null && getLargestTimeout(maxTimeout) == null) {
+            //----------rk modify start----------
+            if (admin == null && getLargestTimeout(maxTimeout, startPos) == null) {
+            //----------rk modify end----------
                 admin = RestrictedLockUtilsInternal.checkIfMaximumTimeToLockIsSet(mContext);
             }
         }
@@ -127,10 +148,18 @@ public class ScreenTimeoutPreferenceController extends BasePreferenceController 
             return null;
         }
 
+        //----------rk modify start----------
+        if (currentTimeout == Integer.MAX_VALUE && maxTimeout != Long.MAX_VALUE) {
+            return getLargestTimeout(maxTimeout, 1);
+        }
+        //----------rk modify end----------
+
         if (currentTimeout > maxTimeout) {
             // The selected time out value is longer than the max timeout allowed by the admin.
             // Select the largest value from the list by default.
-            return getLargestTimeout(maxTimeout);
+            //----------rk modify start----------
+            return getLargestTimeout(maxTimeout, 0);
+            //----------rk modify end----------
         } else {
             return getCurrentTimeout(currentTimeout);
         }
@@ -147,10 +176,14 @@ public class ScreenTimeoutPreferenceController extends BasePreferenceController 
     }
 
     @Nullable
-    private CharSequence getLargestTimeout(long maxTimeout) {
+    //-----------------------rk code----------
+    private CharSequence getLargestTimeout(long maxTimeout, int startPos) {
+    //----------------------------------------
         CharSequence largestTimeout = null;
         // The list of timeouts is sorted
-        for (int i = 0; i < mTimeoutValues.length; ++i) {
+        //----------rk modify start----------
+        for (int i = startPos; i < mTimeoutValues.length; ++i) {
+        //----------rk modify end----------
             if (Long.parseLong(mTimeoutValues[i].toString()) <= maxTimeout) {
                 largestTimeout = mTimeoutEntries[i];
             }
