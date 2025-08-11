@@ -387,8 +387,10 @@
     <!-- Whether Wi-Fi hotspot settings should be shown or not. -->
     <bool name="config_show_wifi_hotspot_settings">true</bool>
 
+    <!-- rk-changed -->
     <!-- Whether Wi-Fi hotspot speed should be shown or not. -->
-    <bool name="config_show_wifi_hotspot_speed">true</bool>
+    <bool name="config_show_wifi_hotspot_speed">false</bool>
+    <!-- end -->
 
     <!-- Whether or not Internet preference should be shown. -->
     <bool name="config_show_internet_settings">true</bool>
@@ -576,8 +578,10 @@
     <!-- Whether to show Smooth Display feature in Settings Options -->
     <bool name="config_show_smooth_display">false</bool>
 
+    <!-- rk-changed -->
     <!-- Whether to show emergency settings in top-level Settings -->
-    <bool name="config_show_emergency_settings">true</bool>
+    <bool name="config_show_emergency_settings">false</bool>
+    <!-- end -->
 
     <!-- Whether to show emergency gesture in Settings -->
     <bool name="config_show_emergency_gesture_settings">true</bool>
