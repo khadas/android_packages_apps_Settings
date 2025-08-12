@@ -34,6 +34,10 @@ import com.android.settingslib.search.SearchIndexable;
 import java.util.ArrayList;
 import java.util.List;
 
+//----------rk code start----------
+import com.android.settings.rockchip.ethernet.EthernetSettingsPreferenceController;
+//----------rk code end----------
+
 @SearchIndexable
 public class NetworkDashboardFragment extends DashboardFragment implements
         OnActivityResultListener {
@@ -91,6 +95,9 @@ public class NetworkDashboardFragment extends DashboardFragment implements
 
         controllers.add(vpnPreferenceController);
         controllers.add(privateDnsPreferenceController);
+        //----------rk code start----------
+        controllers.add(new EthernetSettingsPreferenceController(context, "ethernet_settings"));
+        //----------rk code end----------
 
         // Start SettingsDumpService after the MobileNetworkRepository is created.
         Intent intent = new Intent(context, SettingsDumpService.class);

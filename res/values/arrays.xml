@@ -1665,4 +1665,13 @@
         <item>Quick settings</item>
         <item>Lockscreen</item>
     </string-array>
+    <!-- ethernet -->
+    <string-array name="ethernet_mode_location">
+        <item>@string/usestatic</item>
+        <item>@string/usedhcp</item>
+    </string-array>
+    <string-array name="ethernet_mode_values">
+        <item>StaticIP</item>
+        <item>DHCP</item>
+    </string-array>
 </resources>

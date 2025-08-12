@@ -118,4 +118,14 @@
         android:summary="@string/cellular_security_summary"
         android:order="30"
         settings:controller="com.android.settings.network.CellularSecurityPreferenceController"/>
+
+    <!-- ==========rk code start========== -->
+    <com.android.settingslib.RestrictedPreference
+        android:fragment="com.android.settings.rockchip.ethernet.EthernetSettings"
+        android:icon="@drawable/ic_ethernet"
+        android:key="ethernet_settings"
+        android:title="@string/ethernet_settings_title"
+        settings:useAdminDisabledSummary="true"
+        settings:userRestriction="no_ethernet_settings" />
+    <!-- ==========rk code end========== -->
 </PreferenceScreen>

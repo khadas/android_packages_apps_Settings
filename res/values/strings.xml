@@ -14951,4 +14951,20 @@
     <string name="safety_center_device_finder_search_terms"></string>
     <!-- Safety Center system component update search terms [CHAR LIMIT=NONE] -->
     <string name="safety_center_system_component_update_search_terms"></string>
+    <!-- Ethernet -->
+    <string name="ethernet_settings_title">Ethernet</string>
+    <string name="ethernet_netmask_hint" translatable="false"> 255.255.255.0</string>
+    <string name="ethernet_settings">Ethernet</string>
+    <string name="ethernet_connect">Connect</string>
+    <string name="ethernet_cancel">Cancel</string>
+    <string name="ethernet_ip_addr">IP address</string>
+    <string name="ethernet_netmask">netmask</string>
+    <string name="ethernet_gateway">gateway</string>
+    <string name="ethernet_dns1">dns1</string>
+    <string name="ethernet_dns2">dns2</string>
+    <string name="usedhcp">dhcp</string>
+    <string name="usestatic">static</string>
+    <string name="ethernet_mode_title">Ethernet Ip mode</string>
+    <string name="ethernet_info_getting">"getting IP info..."</string>
+    <string name="disabled_ethernet">Ethernet not connected</string>
 </resources>
