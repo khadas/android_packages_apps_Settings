@@ -149,6 +149,9 @@ public class StorageAsyncLoader
                 return 0L;
             }
             return cursor.moveToFirst() ? cursor.getLong(0) : 0L;
+        } catch (IllegalArgumentException e) {
+            Log.e(TAG, "Not able to get uri for user ID " + uri.toString());
+            return 0L;
         }
     }
 
