@@ -817,9 +817,17 @@ public class UserSettings extends SettingsPreferenceFragment
                         new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
-                                onAddUserClicked(which == 0
-                                        ? USER_TYPE_USER
-                                        : USER_TYPE_RESTRICTED_PROFILE);
+                                // Fix:
+                                // Delay the creation of Dialog B until after Dialog A's dismiss transaction
+                                // completes to avoid premature cleanup.
+                                mHandler.post(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        onAddUserClicked(which == 0
+                                                ? USER_TYPE_USER
+                                                : USER_TYPE_RESTRICTED_PROFILE);
+                                    }
+                                });
                             }
                         });
                 return builder.create();
