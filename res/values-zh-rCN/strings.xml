@@ -454,6 +454,8 @@
     <string name="fingerprint_check_enrolled_title" msgid="1007921571704991108">"查看已注册的指纹"</string>
     <string name="fingerprint_add_title" msgid="1837610443487902050">"添加指纹"</string>
     <string name="security_settings_fingerprint_preference_summary" msgid="8486134175759676037">"{count,plural, =1{已添加指纹}other{已添加 # 个指纹}}"</string>
+    <string name="khadas_settings_title">Khadas设置</string>
+    <string name="khadas_settings_summary">Khadas添加的设置选项</string>
     <string name="security_settings_fingerprint_preference_summary_none" msgid="1146977379031250790">"需要设置"</string>
     <string name="security_settings_fingerprint_preference_summary_none_new" msgid="510376523784190149">"添加指纹"</string>
     <string name="security_settings_fingerprint_enroll_introduction_title" msgid="7931650601996313070">"设置指纹"</string>

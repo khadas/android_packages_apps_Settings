@@ -46,6 +46,19 @@
             android:summary="@string/connected_devices_dashboard_default_summary"
             settings:highlightableMenuKey="@string/menu_key_connected_devices"
             settings:controller="com.android.settings.connecteddevice.TopLevelConnectedDevicesPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="top_level_khadas_settings"
+            android:order="0"
+            android:title="@string/khadas_settings_title"
+            android:summary="@string/khadas_settings_summary"
+            android:icon="@drawable/ic_homepage_system_dashboard"
+            settings:highlightableMenuKey="@string/menu_key_khadas_settings">
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="com.khadas.ksettings"
+                android:targetClass="com.khadas.ksettings.MainActivity" />
+        </com.android.settings.widget.HomepagePreference>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
