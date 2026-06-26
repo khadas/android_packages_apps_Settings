@@ -365,8 +365,8 @@
     <string name="ethernet_tethering_subtext" product="tablet" msgid="2227710549796706455">"通过以太网共享平板电脑的互联网连接"</string>
     <string name="ethernet_tethering_subtext" product="device" msgid="454840171632885947">"通过以太网共享设备的网络连接"</string>
     <string name="ethernet_tethering_subtext" product="desktop" msgid="454840171632885947">"通过以太网共享设备的网络连接"</string>
-    <string name="about_settings" product="tablet" msgid="1471390492111370330">"关于本机"</string>
-    <string name="about_settings" product="default" msgid="2621311564780208250">"关于本机"</string>
+    <string name="about_settings" product="tablet" msgid="1471390492111370330">"关于设备"</string>
+    <string name="about_settings" product="default" msgid="2621311564780208250">"关于设备"</string>
     <string name="about_settings" product="device" msgid="7595574154492383452">"关于设备"</string>
     <string name="about_settings" product="desktop" msgid="7595574154492383452">"关于设备"</string>
     <string name="about_settings" product="emulator" msgid="1099246296173401003">"关于模拟设备"</string>
