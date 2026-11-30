@@ -21,6 +21,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
+    <!-- "focusable=false": the search bar must not join the DPAD focus order. The search page
+         needs a keyboard, so on a device driven by an IR remote it would be a dead end. Touch
+         input keeps working, the click listener is set in SearchFeatureProvider#initSearchToolbar.
+    -->
     <LinearLayout
         android:id="@+id/search_action_bar"
         android:layout_width="match_parent"
@@ -30,7 +34,8 @@
         android:orientation="horizontal"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
-        android:focusedByDefault="true"
+        android:focusable="false"
+        android:focusedByDefault="false"
         android:background="@drawable/search_bar_selected_background">
 
         <ImageView

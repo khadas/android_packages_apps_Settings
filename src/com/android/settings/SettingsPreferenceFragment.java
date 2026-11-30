@@ -34,6 +34,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -169,6 +170,90 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
         mPinnedHeaderFrameLayout = root.findViewById(R.id.pinned_header);
         mAppBarLayout = getActivity().findViewById(R.id.app_bar);
         return root;
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        enableDpadNavigation(getListView());
+    }
+
+    /**
+     * Makes the preference rows focusable so that the list can be navigated with DPAD keys. This is
+     * what lets the whole Settings app be operated on a device without a touch screen, e.g. one
+     * driven by an IR remote control or a hardware keyboard.
+     */
+    private void enableDpadNavigation(RecyclerView listView) {
+        if (listView == null) {
+            return;
+        }
+        // The list itself must never hold the focus: its bounds cover every row, so a focused
+        // RecyclerView is a dead end for DPAD (focus search finds nothing "below" it).
+        listView.setFocusable(false);
+        listView.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+        // Rows attached before this point (unlikely, but possible) as well as rows attached
+        // afterwards both have to be handled.
+        for (int i = 0; i < listView.getChildCount(); i++) {
+            applyDpadFocusable(listView.getChildAt(i));
+        }
+        listView.addOnChildAttachStateChangeListener(
+                new RecyclerView.OnChildAttachStateChangeListener() {
+                    @Override
+                    public void onChildViewAttachedToWindow(View child) {
+                        applyDpadFocusable(child);
+                        // The list can be populated after onViewCreated (dashboard tiles are
+                        // loaded asynchronously), so retry once the first row shows up.
+                        if (listView.getChildCount() == 1) {
+                            focusFirstRowIfNeeded(listView);
+                        }
+                    }
+
+                    @Override
+                    public void onChildViewDetachedFromWindow(View child) {
+                        // No-op.
+                    }
+                });
+
+        listView.post(() -> {
+            // Binding can finish after the attach callback, re-apply once the rows are laid out
+            // to make sure the click listeners are in place.
+            for (int i = 0; i < listView.getChildCount(); i++) {
+                applyDpadFocusable(listView.getChildAt(i));
+            }
+            focusFirstRowIfNeeded(listView);
+        });
+    }
+
+    /**
+     * Puts the focus on the first selectable row when the page is shown on a device without a touch
+     * screen. Otherwise nothing holds the focus and the first DPAD press is swallowed.
+     */
+    private void focusFirstRowIfNeeded(RecyclerView listView) {
+        if (listView.isInTouchMode() || listView.findFocus() != null) {
+            return;
+        }
+        for (int i = 0; i < listView.getChildCount(); i++) {
+            final View row = listView.getChildAt(i);
+            if (row.isFocusable()) {
+                row.requestFocus();
+                return;
+            }
+        }
+    }
+
+    private static void applyDpadFocusable(View row) {
+        if (row == null || !row.isClickable() || !row.isEnabled()) {
+            return;
+        }
+        // Category headers and dividers are either the title TextView itself or have nothing
+        // behind the click; making them focusable would add dead stops while pressing DPAD.
+        if (row instanceof TextView) {
+            return;
+        }
+        row.setFocusable(true);
+        // Draws the standard focus highlight on top of the row background, so the user can see
+        // which row is currently selected when navigating with a remote.
+        row.setDefaultFocusHighlightEnabled(true);
     }
 
     @Override

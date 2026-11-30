@@ -713,11 +713,12 @@ public class SettingsHomepageActivity extends FragmentActivity implements
     }
 
     private void initHomepageContainer() {
-        final View view = findViewById(R.id.homepage_container);
-        // Prevent inner RecyclerView gets focus and invokes scrolling.
-        view.setFocusableInTouchMode(true);
-        view.requestFocus();
-
+        // NOTE: this used to grab the focus for the homepage container, to keep the inner
+        // RecyclerView from taking focus and scroll-jumping on launch. That made the page a dead
+        // end for DPAD navigation: the focused container covers all of its children, and focus
+        // search can never find a candidate "below" it. The list itself is made non-focusable in
+        // SettingsPreferenceFragment#enableDpadNavigation instead, which keeps the touch-device
+        // behavior and leaves the rows focusable for a remote control / keyboard.
         if (Flags.extendedScreenshotsExcludeNestedScrollables()) {
             // Force scroll capture to select the NestedScrollView, instead of the non-scrollable
             // RecyclerView which is contained inside it with no height constraint.
